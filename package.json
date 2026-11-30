@@ -155,7 +155,7 @@
     "package": "vsce package --no-dependencies --out studylife-vscode.vsix"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/vscode": "1.140.0",
     "@vscode/vsce": "4.1.1",
     "esbuild": "^0.28.0",
@@ -163,6 +163,6 @@
     "prettier": "^3.10.1",
     "sharp": "^0.35.5",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
