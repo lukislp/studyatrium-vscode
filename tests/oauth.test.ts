@@ -85,7 +85,7 @@ describe("loopback redirect", () => {
     }
   });
 
-  it("uses ports that do not collide with studylife-cli's 8765-8768", () => {
+  it("uses ports that do not collide with studyatrium-cli's 8765-8768", () => {
     for (const port of CANDIDATE_PORTS) {
       expect(port).toBeGreaterThan(8768);
     }

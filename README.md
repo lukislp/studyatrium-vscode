@@ -2,9 +2,9 @@
 
 (formerly StudyLife)
 
-[![CI](https://github.com/lukislp/studylife-vscode/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studylife-vscode/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/lukislp/studylife-vscode?label=openssf+scorecard&style=flat)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studylife-vscode) [![CodeQL](https://github.com/lukislp/studylife-vscode/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studylife-vscode/security/code-scanning)
-[![Release](https://img.shields.io/github/v/release/lukislp/studylife-vscode)](https://github.com/lukislp/studylife-vscode/releases)
-[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studylife-vscode)](LICENSE)
+[![CI](https://github.com/lukislp/studyatrium-vscode/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studyatrium-vscode/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/lukislp/studyatrium-vscode?label=openssf+scorecard&style=flat)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studyatrium-vscode) [![CodeQL](https://github.com/lukislp/studyatrium-vscode/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studyatrium-vscode/security/code-scanning)
+[![Release](https://img.shields.io/github/v/release/lukislp/studyatrium-vscode)](https://github.com/lukislp/studyatrium-vscode/releases)
+[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studyatrium-vscode)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)](https://www.typescriptlang.org/)
 
 Control your [StudyAtrium](https://github.com/lukislp/studylife) focus timer from the editor, and
@@ -99,7 +99,7 @@ once per instance through [studylife-developers](https://github.com/lukislp/stud
 
 All four redirect URIs are needed because the login flow validates `redirect_uri` by **exact**
 match, and the extension binds whichever of those four loopback ports is free. They deliberately
-differ from `studylife-cli`'s 8765–8768 so both can be logged in at the same time.
+differ from `studyatrium-cli`'s 8765–8768 so both can be logged in at the same time.
 
 Grant only what you want: the extension degrades rather than breaks. Without `TimerState.Save` the
 timer commands report a permission error and everything else keeps working; without
@@ -192,7 +192,7 @@ not hand-edited: it is a transparent silhouette derived from `media/studylife-ic
 `scripts/make-activitybar-icon.mjs`, since VS Code renders that icon as a theme-tinted mask and
 the source PWA icon has no alpha channel at all (it is `"purpose": "any maskable"`, meant to keep
 its own background). Regenerate with `npm run icons` after the source logo changes; the script is
-the only source of truth for that file, the same convention `studylife-streamdeck`'s
+the only source of truth for that file, the same convention `studyatrium-streamdeck`'s
 `scripts/render-icons.mjs` uses for its own generated PNGs.
 
 ## Licence

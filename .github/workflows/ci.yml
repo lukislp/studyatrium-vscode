@@ -110,7 +110,7 @@ jobs:
           retention-days: 7
 
   # ---------------------------------------------------------------------
-  # Version / release - push to main only (mirrors studylife-capture's ci.yml pattern).
+  # Version / release - push to main only (mirrors studyatrium-capture's ci.yml pattern).
   # ---------------------------------------------------------------------
   get-version:
     needs: [build]
@@ -186,7 +186,7 @@ jobs:
         run: gh release upload "$TAG" studylife-vscode.vsix --clobber
       # Marketplace trusted publishing: vsce exchanges this job's GitHub OIDC token for a short-lived
       # Marketplace credential (`id-token: write` above). It needs a policy on the `lukislp` publisher
-      # (owner lukislp, repo studylife-vscode, workflow ci.yml, no environment) and never falls back
+      # (owner lukislp, repo studyatrium-vscode, workflow ci.yml, no environment) and never falls back
       # to a PAT. vsce is the version pinned in package.json/package-lock.json (installed by `npm ci`,
       # so `npx` runs the local copy). --skip-duplicate keeps a re-run of an already published
       # version from failing the release.

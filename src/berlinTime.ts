@@ -2,8 +2,8 @@
 //
 // StudyAtrium's server is naive-local Europe/Berlin: every DateTime it sends or expects carries no
 // offset in JSON and means Berlin wall-clock, regardless of what timezone the machine running
-// this extension happens to be in (see studylife-raycast's berlinTime.ts and
-// studylife-streamdeck's equivalent - the same account-wide gotcha, ported here rather than
+// this extension happens to be in (see studyatrium-raycast's berlinTime.ts and
+// studyatrium-streamdeck's equivalent - the same account-wide gotcha, ported here rather than
 // reinvented). `Date.parse` on a string with no "Z"/offset uses whatever zone THIS process is
 // running in, which is wrong whenever that is not also Europe/Berlin - it silently buckets a
 // session into the wrong day or treats a still-future one as already past.

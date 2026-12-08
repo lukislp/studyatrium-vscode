@@ -1,7 +1,7 @@
 // Pure half of the login round trip: no vscode and no sockets in here, so the parts that are
 // easy to get subtly wrong (PKCE shape, state comparison, callback parsing) are unit-testable.
 //
-// Ported from studylife-cli's login.py, which is itself the generic-flow port of studylife-mcp's.
+// Ported from studyatrium-cli's login.py, which is itself the generic-flow port of studyatrium-mcp's.
 // Keep the wire shapes identical to that reference - the server validates them strictly.
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
@@ -10,7 +10,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
  * OS-assigned random port: the generic dynamic-client flow validates redirect_uri by EXACT match
  * against the client's registered AllowedRedirectUris, so a random port could never match. These
  * four are registered once for "studylife-vscode" via studylife-developers, and differ from
- * studylife-cli's 8765-8768 so both can be logged in at the same time.
+ * studyatrium-cli's 8765-8768 so both can be logged in at the same time.
  */
 export const CANDIDATE_PORTS = [8775, 8776, 8777, 8778] as const;
 
