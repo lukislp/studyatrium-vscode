@@ -1,4 +1,4 @@
-# Contributing to studylife-vscode
+# Contributing to studyatrium-vscode
 
 Thanks for taking the time. This is a single-maintainer project, so the process is deliberately
 small - but it is the same for every change, including the maintainer's own.
@@ -68,7 +68,7 @@ build provenance) to the GitHub Release and publishes it to the Visual Studio Ma
 `vsce publish --oidc --skip-duplicate`. There is no stored token: **Marketplace trusted publishing**
 exchanges the job's GitHub OIDC token for a short-lived Marketplace credential. This needs a
 trusted publishing policy on the `lukislp` publisher (Trusted Publishing page of the publisher
-management site) with repository owner `lukislp`, repository `studylife-vscode`, workflow `ci.yml`
+management site) with repository owner `lukislp`, repository `studyatrium-vscode`, workflow `ci.yml`
 and no environment. `--skip-duplicate` makes a re-run of an already published version a no-op.
 `vsce` is pinned in `package.json`/`package-lock.json` like the other tools.
 See the [VS Code publishing docs](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).

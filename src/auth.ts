@@ -1,6 +1,6 @@
 // The vscode/socket half of the login: binds a loopback listener, sends the user to the browser,
 // waits for the redirect, and exchanges the one-time assertion for this installation's API key.
-// The shapes it speaks are in oauth.ts and mirror studylife-cli's login.py.
+// The shapes it speaks are in oauth.ts and mirror studyatrium-cli's login.py.
 import { createServer, type Server } from "node:http";
 import { AddressInfo } from "node:net";
 import * as vscode from "vscode";
