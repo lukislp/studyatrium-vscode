@@ -16,6 +16,12 @@ import { StudyLifePanel } from "./panel.js";
 import { activeGoals } from "./panelModel.js";
 import { LatestWins } from "./sequencer.js";
 import { canChangeMode, modeChoices, remainingMs, transition } from "./timer.js";
+import {
+  NO_ACTIVE_PROGRAMME_MESSAGE,
+  hasNoActiveProgramme,
+  isSelectableCourseId,
+  selectableCourses,
+} from "./courses.js";
 import { type TimerRun, decide, placeholderCourseName } from "./runLog.js";
 
 const COURSE_KEY_PREFIX = "studylife.course.";
@@ -351,6 +357,18 @@ async function bookRun(
   const decision = decide(run, plannedSessionId, now);
   await context.globalState.update(RUN_KEY, undefined);
 
+  if (decision.log) {
+    // A run stored before server 5.0.0 carries an old course id the server now refuses, and an
+    // archived course refuses new sessions too. Drop it and say so rather than failing at save.
+    const courses = await fetchCourses();
+    if (courses && !isSelectableCourseId(decision.courseId, courses)) {
+      void vscode.window.showWarningMessage(
+        "StudyAtrium: the course of this run no longer exists or is archived, so the time was not recorded.",
+      );
+      return;
+    }
+  }
+
   if (!decision.log) {
     // Never silent. Stopping a timer and getting nothing, with no word about why, is
     // indistinguishable from the feature being broken - which is exactly how it read the first
@@ -460,15 +478,31 @@ async function offerStretch(context: vscode.ExtensionContext, stretch: Stretch):
 /** The workspace-to-course mapping is remembered, so the question is asked once per workspace. */
 async function resolveCourse(context: vscode.ExtensionContext): Promise<number | undefined> {
   const remembered = context.globalState.get<number>(workspaceKey());
-  if (remembered !== undefined) return remembered;
+  if (remembered !== undefined) {
+    // A remembered id can predate server 5.0.0 (ids were rewritten) or point at a course that was
+    // archived since, so it is only reused while it is still on offer. If the list cannot be
+    // fetched, trust it: a network blip must not wipe the mapping.
+    const courses = await fetchCourses();
+    if (!courses || isSelectableCourseId(remembered, courses)) return remembered;
+    await context.globalState.update(workspaceKey(), undefined);
+  }
   return pickWorkspaceCourse(context);
+}
+
+/** The course list, or undefined when it cannot be fetched. */
+async function fetchCourses(): Promise<Course[] | undefined> {
+  try {
+    return (await api?.getCourses()) ?? [];
+  } catch {
+    return undefined;
+  }
 }
 
 /**
  * The course picker. Offers the courses with an open goal first - StudyAtrium has no "active" flag,
- * but an uncompleted course goal is exactly "a course I am working towards", and the built-in
- * catalogue alone carries around sixty entries, which is an unusable list to start a session from.
- * The full catalogue stays one click away rather than being hidden.
+ * but an uncompleted course goal is exactly "a course I am working towards", and a full study
+ * programme easily has dozens of courses, which is an unusable list to start a session from.
+ * The full list of active (non-archived) courses stays one click away rather than being hidden.
  */
 async function pickCourse(title: string): Promise<number | undefined> {
   if (!api) {
@@ -476,7 +510,17 @@ async function pickCourse(title: string): Promise<number | undefined> {
     return undefined;
   }
 
-  const active = activeGoals(lastMetrics);
+  const courses = await fetchCourses();
+  if (!courses) {
+    void vscode.window.showErrorMessage("StudyAtrium: the course list could not be loaded.");
+    return undefined;
+  }
+  if (hasNoActiveProgramme(courses)) {
+    void vscode.window.showWarningMessage(NO_ACTIVE_PROGRAMME_MESSAGE);
+    return undefined;
+  }
+
+  const active = activeGoals(lastMetrics).filter((g) => isSelectableCourseId(g.courseId, courses));
   if (active.length > 0) {
     const SHOW_ALL = -1;
     const picked = await vscode.window.showQuickPick(
@@ -495,19 +539,15 @@ async function pickCourse(title: string): Promise<number | undefined> {
     if (picked.id !== SHOW_ALL) return picked.id;
   }
 
-  return pickFromFullCatalogue(title);
+  return pickFromFullCatalogue(title, courses);
 }
 
-async function pickFromFullCatalogue(title: string): Promise<number | undefined> {
-  let courses: Course[];
-  try {
-    courses = (await api?.getCourses()) ?? [];
-  } catch (error) {
-    void vscode.window.showErrorMessage(`StudyAtrium: ${String(error)}`);
-    return undefined;
-  }
+async function pickFromFullCatalogue(
+  title: string,
+  courses: Course[],
+): Promise<number | undefined> {
   const picked = await vscode.window.showQuickPick(
-    courses.map((c) => ({
+    selectableCourses(courses).map((c) => ({
       label: c.name,
       description: c.semester === undefined ? "" : `Semester ${c.semester}`,
       id: c.id,
