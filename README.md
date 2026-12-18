@@ -46,8 +46,11 @@ time — a read-only glance list, not a calendar.
 
 Starting from the panel asks **which course** the session is for, and offers only the courses you
 are currently working towards — those with an open course goal. StudyAtrium has no "active" flag on
-a course and the built-in catalogue alone carries around sixty, which is an unusable list to pick
-from. The full catalogue stays one click away. The question is offered only while the timer is
+a course and a full study programme easily has dozens, which is an unusable list to pick
+from. The full list stays one click away; archived courses are never offered, and a remembered
+workspace course that no longer exists (or was archived) is asked again. Without an active study
+programme the extension says so instead of showing an empty list (StudyAtrium server 5.0.0 and
+later). The question is offered only while the timer is
 stopped: changing the course of a session already under way would silently re-attribute time that
 has already been spent, and that history feeds StudyAtrium's grade and ECTS correlations.
 
