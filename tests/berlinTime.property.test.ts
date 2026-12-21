@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it } from "vitest";
 import { berlinClockTime, berlinDaysBetween, parseBerlinNaive } from "../src/berlinTime.js";
 import { escapeHtml } from "../src/html.js";
